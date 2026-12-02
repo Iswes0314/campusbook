@@ -51,8 +51,9 @@ read-only Supabase calls:
   errors were captured during this flow.
 - `/admin` redirected a signed-out visitor to `/login?next=/admin`.
 - Browser testing found that the first zoom increment could be masked by the
-  SVG's mobile minimum width. The minimum width now scales with zoom; retest this
-  on the release build rather than assuming the percentage label proves zoom.
+  SVG's mobile minimum width. The minimum width now scales with zoom. On the
+  deployed release, the same first increment changed rendered SVG width from
+  **560px to 840px**, with document width still **375px** at a **390px** viewport.
 
 The incremental same-day trigger replacement was applied through the existing
 project's Supabase SQL Editor, which returned **Success. No rows returned**. A
@@ -60,11 +61,30 @@ subsequent read-only check returned `same_day_guard_installed = true` and
 `room_count = 13`. No reservation rows or teacher memberships were created for
 these checks. The full 34-check permission suite still runs only in PGlite.
 
-The previous deployed baseline served both plans, manifest and service worker
-with HTTP 200; a guest availability preflight reached review; `/admin` redirected
-to login. Those observations apply to the previous deployment, not automatically
-to this revision. Current revision browser/deployment results must be recorded
-after release. No hosted signed-in booking or teacher approval has been claimed.
+Release `cc1527db7911e5f4b5ab48e68e8d939b954f774d` was deployed from GitHub `main`:
+
+- Vercel production deployment `dpl_DsaHCtCLD5qTmyUd1GA8RCT653fh`: **READY**;
+  alias [campusbook-dusky.vercel.app](https://campusbook-dusky.vercel.app), build
+  approximately **52 seconds**.
+- [GitHub Actions run 46809075831](https://github.com/Iswes0314/campusbook/actions/runs/46809075831):
+  **completed / success** for that exact commit. Repository remained private.
+- Direct HTTPS checks of `/`, `/manifest.json`, `/sw.js`, both floor PNGs and
+  `/offline.html`: **200**, with expected HTML/JSON/JavaScript/image MIME types.
+- Release browser check: eight 2F map shapes, ten 2F cards including list-only labs,
+  corrected mobile zoom, no captured browser console errors. Viewport override reset.
+- Vercel runtime error/fatal log query scoped to the deployment for the previous
+  30 minutes returned **no matching logs**. No drains were configured. This is
+  limited observability, not proof that every runtime or user journey is error-free.
+- Temporary local preview server stopped; no Desktop CampusBook folder recreated.
+
+No hosted signed-in booking or teacher approval has been claimed. The final
+documentation-only follow-up does not change the tested runtime code.
+
+## Figma verification
+
+See [the design review record](figma-review.md). The browser walkthrough reached
+Discover → Select → Review → Pending, with the exact pending result text. These
+are clearly labelled simulated prototype states, not Supabase transactions.
 
 ## Unresolved validation
 

@@ -12,7 +12,7 @@ are deliberately incomplete: do not submit invented interviews or approvals.
 | PAS investigation | [Inventory and sources](investigation.md) | Verify current labels, eligibility, equipment and permission to share plans |
 | Proposal / flow / scope | [Scope and success criteria](scope-and-design.md) | Student revision, teacher approval, original planning evidence |
 | Decisions / judgment | [Three decision records](decisions.md) | Explain your own reasoning and evaluate the AI's changes |
-| UI, Figma, PWA | [Design and installation protocol](scope-and-design.md) | Figma file/history and real device installation |
+| UI, Figma, PWA | [Figma file and walkthrough](figma-review.md), [design and installation protocol](scope-and-design.md) | Original planning history and real device installation |
 | Reliability / protection | [Verification report](verification.md), SQL and UI tests | Two students and a teacher on hosted Supabase |
 | Testing / feedback / revision | [Test and feedback worksheet](human-testing.md) | Observed sessions, findings and retest |
 | Journal / responsible AI | [Process record](process-journal.md) | Your reflections, original artifacts and source permissions |

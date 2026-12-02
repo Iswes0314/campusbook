@@ -72,7 +72,8 @@ created through the browser in Is Wesley's account on 2026-12-02:
 It is explicitly labelled a later revision, not evidence of planning before the
 original code. It uses a labelled illustrative schematic, not uploaded school
 floor-plan imagery. Eight screen frames and a reusable component kit were observed
-in the layer panel; detailed review/prototype verification is recorded separately.
+in the layer panel; [the observed prototype walkthrough and differences](figma-review.md)
+are recorded separately.
 
 Create/review frames at 390px and 1440px for: discovery (both floors), selected
 room/time, review, pending receipt, personal dashboard, teacher dashboard, empty,
