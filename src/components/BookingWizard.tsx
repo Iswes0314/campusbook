@@ -8,6 +8,8 @@ import { CONFLICT_MESSAGE, PENDING_NOTICE } from "@/lib/constants";
 import { bookingRange, formatDate, formatTime, type TimeSelection } from "@/lib/time";
 import { errorMessage, requestBooking, requireConnection } from "@/lib/bookings";
 import { getSupabase } from "@/lib/supabase";
+import { saveBookingDraft } from "@/lib/booking-draft";
+import { roomLocationNote } from "@/lib/room-map";
 import { useAuth, useOnline } from "./providers";
 import { Notice, StatusBadge } from "./ui";
 import { TimeFields } from "./time-fields";
@@ -71,7 +73,8 @@ export function BookingWizard({ room, rooms = [], initialTime, onClose, onBooked
       // Revalidate time at submission. PostgreSQL rechecks overlap atomically.
       bookingRange(time);
       const saved = await requestBooking(review.room.id, review.startISO, review.endISO);
-      if (saved.user_id !== user.id || saved.room_id !== review.room.id) throw new Error("The database response could not be verified. Check My bookings before trying again.");
+      if (saved.status !== "pending" || saved.user_id !== user.id || saved.room_id !== review.room.id ||
+          Date.parse(saved.start_time) !== Date.parse(review.startISO) || Date.parse(saved.end_time) !== Date.parse(review.endISO)) throw new Error("The database response could not be verified. Check My bookings before trying again.");
       // requestBooking accepts ONLY a database-returned pending row.
       // Never advance to Result or invent success before that response arrives.
       setReceipt({ room: review.room, reservation: saved });
@@ -108,6 +111,7 @@ export function BookingWizard({ room, rooms = [], initialTime, onClose, onBooked
           }}>{choices.map(item => <option key={item.id} value={item.id}>{item.name} · {item.floor}F</option>)}</select><ChevronDown size={17} aria-hidden="true" /></div></label>
           <TimeFields value={time} onChange={setTime} disabled={busy} />
           <p className="field-help">Taipei time (UTC+8). Start in the future and end on the same date.</p>
+          <p className="field-help">{roomLocationNote(selectedRoom)}. Classroom testing only; current booking permission needs PAS approval.</p>
           <Notice kind="info">{PENDING_NOTICE}</Notice>
           {!online && <Notice>Connection lost. Reconnect to check the selected time.</Notice>}
           {error && <Notice>{error}</Notice>}
@@ -125,7 +129,7 @@ export function BookingWizard({ room, rooms = [], initialTime, onClose, onBooked
             </dl>
           </div>
           <Notice kind="info">{PENDING_NOTICE}</Notice>
-          {authLoading ? <p role="status">Checking your account…</p> : !user ? <Notice kind="info"><Link className="underline" href="/login?next=/">Log in or sign up</Link> before submitting this request.</Notice> : <p className="wizard-account"><LockKeyhole size={15} aria-hidden="true" />Requesting as {user.email}</p>}
+          {authLoading ? <p role="status">Checking your account…</p> : !user ? <Notice kind="info"><Link className="underline" href="/login?next=/" onClick={() => saveBookingDraft(selectedRoom.id, time)}>Log in or sign up</Link> before submitting this request. Your selection will be kept in this tab for 30 minutes.</Notice> : <p className="wizard-account"><LockKeyhole size={15} aria-hidden="true" />Requesting as {user.email}</p>}
           {!online && <Notice>Connection lost. Reconnect before submitting your request.</Notice>}
           {error && <Notice>{error} <Link className="underline" href="/bookings">Check My bookings</Link>.</Notice>}
           <div className="wizard-actions"><button type="button" className="button button-secondary" disabled={busy} onClick={back}>Back</button><button type="button" className="button button-primary" disabled={busy || !online || !user || authLoading} onClick={() => void confirm()}>{busy ? "Submitting request…" : "Confirm Booking"}</button></div>

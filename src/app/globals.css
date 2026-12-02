@@ -365,6 +365,14 @@
 }
 
 @keyframes booking-drawer-enter { from { transform: translateX(35px); opacity: .65; } to { transform: translateX(0); opacity: 1; } }
+.map-controls { display: flex; align-items: center; gap: 12px; padding: 10px 20px; border-bottom: 1px solid #e8eef1; background: #f8fafb; }
+.map-controls > span { min-width: 46px; text-align: center; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.map-controls > button { min-width: 44px; min-height: 44px; }
+.svg-room-shape.is-unavailable, .svg-room-shape.is-unavailable:hover, .svg-room-shape.is-unavailable:focus-visible { fill: #64748b3b; stroke: #64748b; stroke-dasharray: 4 3; cursor: not-allowed; }
+.map-legend-swatch.is-unavailable { background: #64748b3b; border-color: #64748b; }
+.room-search-label { margin-bottom: 18px; }
+.space-result-card:disabled { opacity: 1; background: #f3f5f7; color: #63717b; border-style: dashed; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 @media (min-width: 600px) {
   .wizard-stepper li { flex-direction: row; align-items: center; }
   .wizard-header { padding-inline: 30px; }

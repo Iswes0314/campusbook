@@ -1,0 +1,27 @@
+name: CampusBook checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:sql
+      - run: npm run typecheck
+      # .env.example contains only the public Supabase URL/publishable key.
+      # No privileged account, database password, or hosted-data writes in CI.
+      - run: cp .env.example .env.local
+      - run: npm run build

@@ -1,0 +1,81 @@
+# Verification report — 2026-12-02 revision
+
+## Story
+
+A student locates a configured prototype space, checks a future Taipei interval,
+reviews it and submits through Supabase. Only a stored pending acknowledgement
+produces a receipt; only a saved teacher approval produces confirmed status.
+
+## Executed automated checks
+
+| Check | Expected | Observed result | Limit |
+| --- | --- | --- | --- |
+| `npm test` | Room selection, navigation and error safeguards pass | **51 passed, 7 test files** | UI RPC responses are fixtures, not live hosted writes |
+| `npm run test:sql` | Grants/RLS, approvals and overlapping/invalid intervals enforced | **34 passed** | Isolated PGlite engine; identity claims simulated; not multi-session hosted concurrency |
+| `npm run typecheck` | No TypeScript errors | **Passed** | Static validation only |
+| `npm audit` after sharp update | No known dependency advisories | **0 vulnerabilities reported** | Snapshot of npm advisory database, not a security guarantee |
+| `npm run build` | Production compile and static generation finish | **Passed**, all 10 static pages generated; protected `/admin` dynamic | Earlier restricted run hit a Windows permission error; final normal-access run exited 0 |
+| `npm run check:supabase` | Real read-only API and access checks | **200** rooms (13, both floors); **200** availability; **401** anonymous reservation access | Does not exercise authenticated writes or apply the incremental migration |
+
+## Specific regressions covered
+
+- All six 2F central classrooms have selectable SVG outlines bound to database IDs.
+- Unresolved Lab 210/211 positions do not receive invented map polygons.
+- Unavailable rooms stay visible and refuse pointer/keyboard selection; clearing
+  the time filter restores selection.
+- Room-name search filters cards while leaving map geometry visible.
+- Failed room refresh hides selectable data and reports the connection error.
+- Image and SVG zoom together, with reset available.
+- Server-rendered date controls remain stable across calendar days, avoiding a
+  build-date versus browser-date hydration mismatch after midnight.
+- Next is read-only; Back preserves edits; duplicate submission blocked while busy.
+- Pending result waits for acknowledgement; wrong owner/time/status responses
+  and network/conflict failures cannot manufacture success.
+- A short-lived selection draft survives the sign-in journey, expires and is
+  consumed once. Storage failure does not block authentication.
+- SQL rejects wrong-user insertion, student approval/deletion, protected role
+  assignment, overlaps, past times, reversed/zero/infinite/overnight intervals.
+- SQL allows adjacent slots and the same interval in different rooms.
+
+## Hosted and browser checks
+
+Current revision, local **production** build on `127.0.0.1:3300`, with real
+read-only Supabase calls:
+
+- Both floors loaded; 2F exposed eight SVG room shapes and all ten room cards.
+- Clicking Classroom 206's polygon selected that exact room. Next reached review
+  after the hosted availability response; guest Confirm Booking was disabled.
+- Back restored the same room/time; zoom control changed its indicated scale.
+- 390 × 844 check: document scroll width **375**, viewport **390**; booking drawer
+  width approximately **375**, so no horizontal document overflow. No console
+  errors were captured during this flow.
+- `/admin` redirected a signed-out visitor to `/login?next=/admin`.
+- Browser testing found that the first zoom increment could be masked by the
+  SVG's mobile minimum width. The minimum width now scales with zoom; retest this
+  on the release build rather than assuming the percentage label proves zoom.
+
+The incremental same-day trigger replacement was applied through the existing
+project's Supabase SQL Editor, which returned **Success. No rows returned**. A
+subsequent read-only check returned `same_day_guard_installed = true` and
+`room_count = 13`. No reservation rows or teacher memberships were created for
+these checks. The full 34-check permission suite still runs only in PGlite.
+
+The previous deployed baseline served both plans, manifest and service worker
+with HTTP 200; a guest availability preflight reached review; `/admin` redirected
+to login. Those observations apply to the previous deployment, not automatically
+to this revision. Current revision browser/deployment results must be recorded
+after release. No hosted signed-in booking or teacher approval has been claimed.
+
+## Unresolved validation
+
+- Two separate student sessions racing on hosted Supabase, then teacher approval,
+  refresh and another-device consistency: **not run**.
+- Disconnection during real submission/approval and reconciliation: **not run**.
+- Real phone install and standalone launch on the agreed device: **not run**.
+- Student usability feedback, independent reasoning and teacher inventory review:
+  **not collected**. See human-testing.md and investigation.md.
+- Figma planning predating implementation: **not evidenced**. A new design file
+  is later revision/review evidence and must be labelled that way.
+
+The schema's exclusion constraint is an important concurrency mechanism; passing
+serialized fixture tests is not a claim that a real simultaneous-browser test ran.

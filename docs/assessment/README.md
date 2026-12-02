@@ -1,0 +1,39 @@
+# CampusBook assessment evidence
+
+PAS classroom prototype — bookings are for testing only.
+
+This is an evidence index, not a claim of a particular grade. Prepared during the
+2026-12-02 revision, **after** the first implementation and deployment. It does not
+establish that proposal approval or Figma planning preceded coding. Human fields
+are deliberately incomplete: do not submit invented interviews or approvals.
+
+| Rubric criterion | Evidence | Still needs a person |
+| --- | --- | --- |
+| PAS investigation | [Inventory and sources](investigation.md) | Verify current labels, eligibility, equipment and permission to share plans |
+| Proposal / flow / scope | [Scope and success criteria](scope-and-design.md) | Student revision, teacher approval, original planning evidence |
+| Decisions / judgment | [Three decision records](decisions.md) | Explain your own reasoning and evaluate the AI's changes |
+| UI, Figma, PWA | [Design and installation protocol](scope-and-design.md) | Figma file/history and real device installation |
+| Reliability / protection | [Verification report](verification.md), SQL and UI tests | Two students and a teacher on hosted Supabase |
+| Testing / feedback / revision | [Test and feedback worksheet](human-testing.md) | Observed sessions, findings and retest |
+| Journal / responsible AI | [Process record](process-journal.md) | Your reflections, original artifacts and source permissions |
+
+Start with the blocking uncertainty in [investigation.md](investigation.md). Never
+turn an unknown school fact into a confident interface label just to fill a map.
+
+The supplied Progress 1 assignment has a separate [six-section checkpoint draft
+and individual reflection worksheet](checkpoint-1.md). It is clearly labelled as
+a later reconstruction, with genuine student/peer fields left for completion.
+
+## Submission checklist
+
+- [ ] Teacher has checked the inventory and approved prototype scope.
+- [ ] Original proposal/Figma artifacts linked with genuine timestamps, if they exist.
+- [ ] Changes since any approved plan reviewed by teacher.
+- [ ] Student has authored the ownership/reflection fields.
+- [ ] Mobile installation and cross-account tests recorded with evidence.
+- [ ] Test outcomes distinguish automated fixtures from the hosted application.
+- [ ] Screenshots redact passwords, tokens, other students' data and private email.
+- [ ] Known issues and unfinished work remain visible in the submission.
+
+The private GitHub repository is the source of truth. Keep this assessment pack in
+the repository, separate from the booking interface; it is not publicly served.

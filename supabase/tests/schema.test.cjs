@@ -3,7 +3,7 @@
 // node schema.test.cjs <absolute-path-to-that-directory>
 // This does not replace a multi-session concurrency test against Supabase.
 const assert = require('node:assert/strict');
-const { readFileSync } = require('node:fs');
+const { readFileSync, readdirSync } = require('node:fs');
 const { resolve } = require('node:path');
 const { createRequire } = require('node:module');
 const runtimeRequire = process.argv[2]
@@ -51,8 +51,10 @@ async function main() {
       $$;
       grant usage on schema public, auth to anon, authenticated;
     `);
-    await db.exec(readFileSync(resolve(__dirname,
-      '../migrations/20261201000100_campusbook.sql'), 'utf8'));
+    const migrationDir = resolve(__dirname, '../migrations');
+    for (const file of readdirSync(migrationDir).filter(file => file.endsWith('.sql')).sort()) {
+      await db.exec(readFileSync(resolve(migrationDir, file), 'utf8'));
+    }
     check('migration executes and seeds exactly 13 rooms',
       (await q('select count(*)::int as n from public.rooms')).rows[0].n === 13);
     for (const id of [alice, bob, teacher]) {
@@ -115,6 +117,14 @@ async function main() {
     await fails('invalid interval rejected', book, [room, end, start], '23514');
     await fails('past start time rejected', book,
       [otherRoom, '2000-01-01T00:00:00Z', '2000-01-01T01:00:00Z'], '23514');
+    await fails('overnight request rejected at database boundary', book,
+      [otherRoom, '2099-01-13T23:00:00+08:00', '2099-01-14T01:00:00+08:00'], '23514');
+    await fails('infinite timestamp rejected at database boundary', book,
+      [otherRoom, '2099-01-13T09:00:00+08:00', 'infinity'], '23514');
+    await fails('zero duration rejected at database boundary', book,
+      [otherRoom, start, start], '23514');
+    await fails('student cannot change another student status by ID',
+      'select * from public.approve_reservation($1)', [booking.id], '42501');
     const available = (await q('select * from public.available_rooms($1, $2)',
       [start, end])).rows;
     check('availability checks all bookings despite student RLS',

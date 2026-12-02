@@ -15,6 +15,7 @@ export function PrototypeNotice() {
 }
 
 export function StatusBadge({ status }: { status: Reservation["status"] }) {
+  if (status !== "pending" && status !== "confirmed") return <span className="status-badge">Status unavailable</span>;
   return <span className={`status-badge status-${status}`}>
     {status === "pending" ? <Clock3 size={14} aria-hidden="true" /> : <Check size={14} aria-hidden="true" />}
     {status === "pending" ? "Pending" : "Confirmed"}

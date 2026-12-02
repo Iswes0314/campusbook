@@ -27,7 +27,7 @@ Use the project base URL, without Markdown brackets or `/rest/v1/`. The supplied
 
 ## Configure Supabase Auth
 
-The original SQL migration has already been applied to your project. Do not run it again against that same database.
+The original SQL migration has already been applied to your project. Do not run it again against that same database. Apply only new incremental migrations: `20261202000100_validate_campus_day.sql` hardens new requests against invalid, infinite and overnight Taipei intervals. Existing records are preserved.
 
 1. Under **Authentication → Sign In / Providers → Email**, enable email/password sign-in. Keep email confirmation enabled and set the minimum password length to at least 8.
 2. Under **Authentication → URL Configuration**, use `http://localhost:3000` as the development Site URL. Add `http://localhost:3000/auth/callback**` to Redirect URLs. The suffix permits the app's safe `next` query parameter; redirects are restricted to known internal paths in code.
@@ -59,8 +59,8 @@ where user_id = (select id from auth.users where email = 'REPLACE_WITH_TEACHER_E
 ## Booking behavior
 
 - `/` loads the real seeded room inventory from Supabase, with 1F/2F SVG maps, a room-selection sidebar, and date/time availability search. Selecting either a polygon or a room card opens `BookingWizard` for the actual database room.
-- `public/floor1.png` and `public/floor2.png` were rendered from the supplied floor-plan PDFs. `src/components/FloorMap.tsx` contains `ROOM_OUTLINES`, with an individually commented `points` string for each sample room. Use original-image pixel coordinates in the `2200 x 1555` SVG viewBox: `points="x1,y1 x2,y2 ..."`. Replace the placeholders by tracing each room. Irregular polygons and L-shaped boundaries are supported. Image and overlay scale together; hover and keyboard focus fill shapes with semi-transparent red. Every room also remains available through the sidebar.
-- The wizard has three steps: select space/time, review details, and result. Next performs only a read-only availability check. Back preserves the chosen room and time. Confirm Booking requires authentication and submits the pending request. Step 3 appears only after a verified database response and displays exactly: `Request submitted! Status is PENDING. Please wait for teacher approval.` Network errors and conflicts leave the user on the current step with an error.
+- `public/floor1.png` and `public/floor2.png` were rendered from the supplied floor-plan PDFs. `src/lib/room-map.ts` contains the traced `ROOM_OUTLINES` and source labels. Use original-image pixel coordinates in the `2200 x 1555` SVG viewBox: `points="x1,y1 x2,y2 ..."`. Eleven spaces have traced navigation outlines. Lab 210/211 are list-only because their names do not match laboratory labels on the supplied plan. The Multi-purpose Rm alias is disclosed. PAS must verify current labels and eligibility; see `docs/assessment/investigation.md`. Irregular polygons and L-shaped boundaries are supported. Image and overlay scale together; hover and keyboard focus fill shapes with semi-transparent red. Every inventory room also remains reachable through the searchable sidebar. Availability searches keep unavailable rooms visible in gray instead of removing their map shapes. Zoom controls scale image and SVG together.
+- The wizard has three steps: select space/time, review details, and result. Next performs only a read-only availability check. Back preserves the chosen room and time. Guest sign-in retains the selection in sessionStorage for 30 minutes in the same tab; availability is checked again. No identity, status or credentials are stored in that draft. Confirm Booking requires authentication and submits the pending request. Step 3 appears only after a verified database response and displays exactly: `Request submitted! Status is PENDING. Please wait for teacher approval.` Network errors and conflicts leave the user on the current step with an error.
 - Times are always interpreted and displayed in `Asia/Taipei` (UTC+8), regardless of a visitor's device timezone. Requests start in the future and end later on the same date.
 - `create_reservation` supplies the authenticated user ID and returns a stored `pending` row. The client never sends a desired status.
 - **Pending means the room is not yours yet. You must wait for teacher approval.**
@@ -182,3 +182,9 @@ campusbook/
 ```
 
 Run `npm run source:bundle` to generate `FRONTEND_CODE.md`, containing the complete text source file by file. The separately generated lockfile stays in the project for reproducible installation.
+
+## Assessment evidence and continuous checks
+
+See [the rubric evidence index](docs/assessment/README.md) for the reconciled PAS inventory, focused scope, three decision records, honest process journal, actual verification results and human test worksheets. Planning notes prepared after implementation do not establish pre-coding Figma or teacher approval.
+
+GitHub Actions runs unit/UI tests, isolated SQL checks, type checking and the production build for pushes and pull requests. It uses only the public configuration; no hosted test accounts or privileged credentials are committed. Vercel continues deploying the main branch independently; this workflow is not a deployment gate unless configured separately.

@@ -33,6 +33,16 @@ describe("database acknowledgement", () => {
     rpc.mockResolvedValue({ data: { ...row, status: "confirmed" }, error: null });
     await expect(requestBooking("room-id", row.start_time, row.end_time)).rejects.toThrow("could not be verified");
   });
+  it("rejects acknowledgement for a different room or time", async () => {
+    rpc.mockResolvedValue({ data: { ...row, room_id: "different-room" }, error: null });
+    await expect(requestBooking(row.room_id, row.start_time, row.end_time)).rejects.toThrow("could not be verified");
+    rpc.mockResolvedValue({ data: { ...row, end_time: "2026-12-02T03:00:00Z" }, error: null });
+    await expect(requestBooking(row.room_id, row.start_time, row.end_time)).rejects.toThrow("could not be verified");
+  });
+  it("rejects invalid dates and nonpositive duration in a database response", () => {
+    expect(() => verifiedReservation({ ...row, start_time: "not-a-date" }, "pending")).toThrow();
+    expect(() => verifiedReservation({ ...row, end_time: row.start_time }, "pending")).toThrow();
+  });
   it("only accepts an approval after the database returns confirmed", async () => {
     rpc.mockResolvedValue({ data: row, error: null });
     await expect(approveBooking(row.id)).rejects.toThrow();

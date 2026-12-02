@@ -149,4 +149,13 @@ describe("booking wizard", () => {
     expect(screen.queryByText(PENDING_RESULT_MESSAGE)).toBeNull();
     expect(onBooked).not.toHaveBeenCalled();
   });
+  it("does not display success for changed times in an otherwise valid response", async () => {
+    mocks.requestBooking.mockResolvedValue({ ...saved, end_time: "2099-01-12T03:00:00Z" });
+    const onBooked = mount();
+    await review();
+    fireEvent.click(screen.getByRole("button", { name: "Confirm Booking" }));
+    await screen.findByText(/database response could not be verified/);
+    expect(screen.queryByText(PENDING_RESULT_MESSAGE)).toBeNull();
+    expect(onBooked).not.toHaveBeenCalled();
+  });
 });
