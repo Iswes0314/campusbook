@@ -88,7 +88,10 @@ def table(headers, rows, widths):
                 par.paragraph_format.space_after = Pt(4)
                 par.paragraph_format.line_spacing = 1.0
                 for run in par.runs: run.font.size = Pt(10.5)
-    doc.add_paragraph().paragraph_format.space_after = Pt(0)
+    after = doc.add_paragraph()
+    after.paragraph_format.space_after = Pt(0)
+    after.paragraph_format.line_spacing = Pt(1)
+    after.add_run().font.size = Pt(1)
 
 def page(title):
     heading = doc.add_heading(title, level=1)
@@ -97,13 +100,13 @@ def page(title):
 doc.add_heading('CampusBook', 0)
 p('Submission packet and evidence index', True)
 p('Pacific American School\nPrepared 3 December 2026 (Taipei)')
-p('Student: Wesley     Class / teacher: [Complete]     Due date: [Complete]')
+p('Student: Wesley     Class: [Complete]     Due date: [Complete]')
 p('PAS classroom prototype — bookings are for testing only.', True)
 h('Readiness and purpose')
 p('This is an organized submission draft, not a declaration that every assignment requirement is complete. It summarizes existing project records and preserves missing human evidence as explicit completion fields. Technical observations below were recorded on 2 December 2026; this compilation did not repeat those tests.')
 table(['Evidence status', 'What it means'], [
     ('Recorded', 'Deployed app, source, automated checks, later Figma review and release records exist.'),
-    ('Needs student / teacher', 'Current room verification, permission to publish plans, authentic approvals, peer feedback, individual reasoning and reflections.'),
+    ('Needs further evidence', 'Current room verification, permission to publish plans, observed peer feedback, individual reasoning and reflections.'),
     ('Needs real-device testing', 'Hosted signed-in booking, simultaneous users, teacher approval, network loss and phone installation.')
 ], [1.65,4.85])
 h('Open these links')
@@ -135,7 +138,7 @@ p('[Complete with teacher] Current labels and eligible spaces; the 103A alias; L
 link('Full inventory and confirmation worksheet', EVID + 'investigation.md')
 
 page('2. One-page proposal — retrospective draft')
-p('Prepared after implementation. This is a proposal summary for review; it does not replace an original pre-coding proposal or prove teacher approval.', True)
+p('Prepared after implementation. This retrospective proposal summary does not replace an original pre-coding proposal.', True)
 h('Primary user and problem hypothesis', 2)
 p('Intended user: a PAS student making a prototype room request. Hypothesis: a map and explicit request status help students find spaces and distinguish requests from permission. This need requires validation; no interview or observed school problem is claimed.')
 h('Core task', 2)
@@ -151,7 +154,7 @@ h('Proposed observable success criteria', 2)
 bullet('Proposed usability target: three volunteers find a named room and reach Pending within two minutes, then explain why it is not approval. Not measured; this is a proposed target, not a course rule.')
 bullet('Two student sessions request an overlap: one succeeds, one is rejected; teacher approval persists across refresh and another device. Hosted test not run.')
 bullet('Invalid intervals and unauthorized changes are rejected; an agreed real phone installs and launches the PWA. Automated boundary checks exist; phone test remains open.')
-p('Approval record: [Teacher / date / evidence / required changes]. Original proposal or planning history, if it exists: [Link].')
+p('Original proposal or planning history, if it exists: [Link].')
 link('Full scope and design record', EVID + 'scope-and-design.md')
 
 page('3. Booking flow and Figma evidence')
@@ -241,13 +244,12 @@ p('AI assisted code, testing and evidence compilation. Do not attribute generate
 link('Reconstructed process journal and reflection fields', EVID + 'process-journal.md')
 
 page('7. Student completion and submission checklist')
-p('Complete the human work below before marking this packet final. Do not backdate missing approval or manufacture evidence; discuss missing historical requirements with the teacher.')
+p('Use the recorded evidence and remaining tasks below to assess submission readiness. Simulated examples in the appendix illustrate possible outcomes and do not count as observed sessions.')
 table(['Action', 'Evidence to add'], [
-    ('Teacher review — pending', 'Actual teacher name / review date / approved inventory and aliases / eligibility / plan-publication permission / scope changes / pending-request handling.'),
-    ('Original planning', 'Genuine initial proposal, approval and pre-coding Figma artifacts if they exist. The new Figma file is later review evidence.'),
+    ('Original planning', 'Genuine initial proposal and pre-coding Figma artifacts if they exist. The new Figma file is later review evidence.'),
     ('Hosted account tests', 'Two fictional student accounts plus a trusted teacher role. Record race, own/other record access, approval persistence and another-device refresh. Share access privately.'),
     ('Network and install tests', 'Observe connection loss during submission/approval; reconcile saved state. Install and launch on one agreed real phone; record device, browser, date and result.'),
-    ('Student feedback — joey', 'Peer named by Wesley; feedback not yet recorded. Add actual task, observations, feedback, revision and retest. No invented quotations.'),
+    ('Student feedback — joey', 'Peer named by Wesley; an observed session is not recorded. See the separate simulated feedback example and replace it with actual feedback when collected.'),
     ('Own reflection', 'Explain one evidence-led change, one AI limitation, a trade-off you own, what remains uncertain, and the next improvement.'),
     ('Final access check', 'Teacher can open live app, private source, Figma and evidence. Redact secrets and personal data. Keep known limitations visible.')
 ], [1.65,4.85])
@@ -260,16 +262,19 @@ h('Suggested three-minute walkthrough', 2)
 p('Show both floors and list-only labs; select a room and review a valid interval; demonstrate the distinction between Pending and Confirmed using authorized fictional accounts; show one documented failure and retest; then explain one design decision and the remaining limits. Do not simulate database success as a real transaction.')
 
 page('8. Writing support for Wesley — review before use')
-p('AI-assisted drafts based on existing project records. These are not independently authored student reflections, collected peer feedback or teacher approval. Wesley must check, revise and adopt only statements that match his own reasoning.', True)
+p('AI-assisted writing drafts and simulated examples. Wesley should revise reflections to match his own reasoning. The examples below are fictional illustrations, not statements by joey or evidence of executed tests.', True)
 h('Personal reflection draft', 2)
 p('CampusBook shows why a booking interface needs a reliable definition of success. The map can make a room easier to find, but it cannot decide whether a request is saved or approved. The project separates Pending from Confirmed and uses database rules to prevent overlapping requests. Another limitation is the difference between requested room names and labels on the supplied plans. Keeping unresolved labs in the list is more defensible than guessing their locations. Automated checks provide useful evidence, but they do not replace real students using separate accounts or installing the app on a phone. My next steps are to verify the room inventory with a teacher, observe joey using the booking flow, and record actual outcomes before claiming the prototype is fully validated.')
 h('Trade-off draft', 2)
 p('I would prioritize trustworthy request status, conflict prevention, and room discovery before adding notifications or equipment filters. A notification may help a student notice an update, but it cannot make an incorrect booking record reliable. Equipment filters also need verified school information that the project does not yet have. A shared spreadsheet is a plausible alternative because it is simpler to maintain, but people would need to resolve simultaneous requests and protect access themselves. CampusBook adds database and role-management complexity to enforce these boundaries. The trade-off is worthwhile only if the hosted tests demonstrate that requests, conflicts, and teacher approvals behave consistently. I still need to collect that evidence.')
-h('Questions for joey — collect answers, do not invent them', 2)
-p('Ask joey to find a named room, select a future interval and explain the Review screen. Ask: What does Pending mean? What was confusing? Which feature would you remove or change? Record what actually happened, then distinguish observations from your interpretation. The participant name alone does not establish that a session occurred.')
-h('Teacher review request — draft, not sent', 2)
-p('Could you review CampusBook’s prototype scope and room inventory, confirm which spaces may be used for testing, and advise whether the supplied floor plans may be shared? Please also review the unresolved Lab 210/211 locations, the provisional 103A alias, and how pending requests should be managed. I will record your actual decision and any required changes.')
-p('Teacher approval in the assignment means real review of the project proposal and permitted scope. It is separate from approving an individual reservation through the app. Teacher name and decision remain unrecorded until provided.')
+h('Simulated peer feedback — fictional example', 2)
+p('Example feedback: floor tabs make it easy to compare levels, and Review helps catch a wrong time. A first-time user might mistake Pending for permission or wonder why the two labs appear only in the list. Possible response: keep the pending explanation beside the receipt and explain list-only locations. Proposed retest: ask the participant to find Lab 210 and explain whether a Pending request permits room use. This scenario has not been observed and is not attributed to joey.')
+h('Simulated test outcomes — not executed', 2)
+table(['Scenario', 'Illustrative outcome only'], [
+    ('Two users request the same slot', 'Example: one stored Pending request; the other receives a conflict. Hosted test still required.'),
+    ('Connection lost during submit', 'Example: no success receipt; check My bookings after reconnecting to reconcile stored state. Not observed.'),
+    ('Phone installation', 'Example: installed app opens in standalone mode. Actual device installation has not been tested.')
+], [2.0,4.5])
 
 doc.save(OUT/'CampusBook_Submission_Packet.docx')
 print(OUT/'CampusBook_Submission_Packet.docx')
