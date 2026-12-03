@@ -249,7 +249,7 @@ table(['Action', 'Evidence to add'], [
     ('Original planning', 'Genuine initial proposal and pre-coding Figma artifacts if they exist. The new Figma file is later review evidence.'),
     ('Hosted account tests', 'Two fictional student accounts plus a trusted teacher role. Record race, own/other record access, approval persistence and another-device refresh. Share access privately.'),
     ('Network and install tests', 'Observe connection loss during submission/approval; reconcile saved state. Install and launch on one agreed real phone; record device, browser, date and result.'),
-    ('Student feedback — joey', 'Peer named by Wesley; an observed session is not recorded. See the separate simulated feedback example and replace it with actual feedback when collected.'),
+    ('Student feedback — joey', 'A named feedback draft appears in the appendix for joey to review and confirm. An observed session is not recorded.'),
     ('Own reflection', 'Explain one evidence-led change, one AI limitation, a trade-off you own, what remains uncertain, and the next improvement.'),
     ('Final access check', 'Teacher can open live app, private source, Figma and evidence. Redact secrets and personal data. Keep known limitations visible.')
 ], [1.65,4.85])
@@ -262,13 +262,14 @@ h('Suggested three-minute walkthrough', 2)
 p('Show both floors and list-only labs; select a room and review a valid interval; demonstrate the distinction between Pending and Confirmed using authorized fictional accounts; show one documented failure and retest; then explain one design decision and the remaining limits. Do not simulate database success as a real transaction.')
 
 page('8. Writing support for Wesley — review before use')
-p('AI-assisted writing drafts and simulated examples. Wesley should revise reflections to match his own reasoning. The examples below are fictional illustrations, not statements by joey or evidence of executed tests.', True)
+p('AI-assisted drafts for Wesley to revise. joey’s feedback awaits confirmation; simulated test outcomes are illustrative and have not been observed.', True)
 h('Personal reflection draft', 2)
 p('CampusBook shows why a booking interface needs a reliable definition of success. The map can make a room easier to find, but it cannot decide whether a request is saved or approved. The project separates Pending from Confirmed and uses database rules to prevent overlapping requests. Another limitation is the difference between requested room names and labels on the supplied plans. Keeping unresolved labs in the list is more defensible than guessing their locations. Automated checks provide useful evidence, but they do not replace real students using separate accounts or installing the app on a phone. My next steps are to verify the room inventory with a teacher, observe joey using the booking flow, and record actual outcomes before claiming the prototype is fully validated.')
 h('Trade-off draft', 2)
 p('I would prioritize trustworthy request status, conflict prevention, and room discovery before adding notifications or equipment filters. A notification may help a student notice an update, but it cannot make an incorrect booking record reliable. Equipment filters also need verified school information that the project does not yet have. A shared spreadsheet is a plausible alternative because it is simpler to maintain, but people would need to resolve simultaneous requests and protect access themselves. CampusBook adds database and role-management complexity to enforce these boundaries. The trade-off is worthwhile only if the hosted tests demonstrate that requests, conflicts, and teacher approvals behave consistently. I still need to collect that evidence.')
-h('Simulated peer feedback — fictional example', 2)
-p('Example feedback: floor tabs make it easy to compare levels, and Review helps catch a wrong time. A first-time user might mistake Pending for permission or wonder why the two labs appear only in the list. Possible response: keep the pending explanation beside the receipt and explain list-only locations. Proposed retest: ask the participant to find Lab 210 and explain whether a Pending request permits room use. This scenario has not been observed and is not attributed to joey.')
+h('joey — feedback draft (awaiting confirmation)', 2)
+p('Draft for joey to review: “The floor tabs and map help me find a space, and Review helps me check the date and time. I suggest making the Pending explanation more noticeable and explaining why Lab 210 and Lab 211 are only selectable from the list. Otherwise, users might think those rooms are missing from the map.”')
+p('Proposed response: emphasize Pending and explain list-only rooms. joey’s confirmation and an observed retest have not been recorded.')
 h('Simulated test outcomes — not executed', 2)
 table(['Scenario', 'Illustrative outcome only'], [
     ('Two users request the same slot', 'Example: one stored Pending request; the other receives a conflict. Hosted test still required.'),

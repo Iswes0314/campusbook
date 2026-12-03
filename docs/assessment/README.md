@@ -50,8 +50,9 @@ The source generator is `tools/build_submission.py` (python-docx and Pillow);
 export the DOCX with Word or LibreOffice and inspect all pages after edits.
 
 Wesley and peer joey are named from the student's information. The final page
-contains clearly labelled AI-assisted reflection/trade-off drafts and fictional
-feedback/test examples, separate from observed evidence. The packet omits the
+contains clearly labelled AI-assisted reflection/trade-off drafts, a named joey
+feedback draft awaiting his confirmation, and simulated test examples, separate
+from observed evidence. The packet omits the
 teacher-approval form at the student's request; omission does not establish that
 an assignment requirement was fulfilled. No fictional example is a real peer
 session, teacher decision or executed test.
