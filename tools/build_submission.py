@@ -97,7 +97,7 @@ def page(title):
 doc.add_heading('CampusBook', 0)
 p('Submission packet and evidence index', True)
 p('Pacific American School\nPrepared 3 December 2026 (Taipei)')
-p('Student: [Complete]     Class / teacher: [Complete]     Due date: [Complete]')
+p('Student: Wesley     Class / teacher: [Complete]     Due date: [Complete]')
 p('PAS classroom prototype — bookings are for testing only.', True)
 h('Readiness and purpose')
 p('This is an organized submission draft, not a declaration that every assignment requirement is complete. It summarizes existing project records and preserves missing human evidence as explicit completion fields. Technical observations below were recorded on 2 December 2026; this compilation did not repeat those tests.')
@@ -243,11 +243,11 @@ link('Reconstructed process journal and reflection fields', EVID + 'process-jour
 page('7. Student completion and submission checklist')
 p('Complete the human work below before marking this packet final. Do not backdate missing approval or manufacture evidence; discuss missing historical requirements with the teacher.')
 table(['Action', 'Evidence to add'], [
-    ('Teacher review', 'Reviewer / date / approved inventory and aliases / eligibility / plan-publication permission / scope changes / pending-request handling.'),
+    ('Teacher review — pending', 'Actual teacher name / review date / approved inventory and aliases / eligibility / plan-publication permission / scope changes / pending-request handling.'),
     ('Original planning', 'Genuine initial proposal, approval and pre-coding Figma artifacts if they exist. The new Figma file is later review evidence.'),
     ('Hosted account tests', 'Two fictional student accounts plus a trusted teacher role. Record race, own/other record access, approval persistence and another-device refresh. Share access privately.'),
     ('Network and install tests', 'Observe connection loss during submission/approval; reconcile saved state. Install and launch on one agreed real phone; record device, browser, date and result.'),
-    ('Student feedback', 'Participant consent / task / expected / actual / observation / interpretation / change / retest. No invented quotations.'),
+    ('Student feedback — joey', 'Peer named by Wesley; feedback not yet recorded. Add actual task, observations, feedback, revision and retest. No invented quotations.'),
     ('Own reflection', 'Explain one evidence-led change, one AI limitation, a trade-off you own, what remains uncertain, and the next improvement.'),
     ('Final access check', 'Teacher can open live app, private source, Figma and evidence. Redact secrets and personal data. Keep known limitations visible.')
 ], [1.65,4.85])
@@ -258,6 +258,18 @@ link('Six-section checkpoint draft and reflection worksheet', EVID + 'checkpoint
 link('Human test protocols — currently marked Not run', EVID + 'human-testing.md')
 h('Suggested three-minute walkthrough', 2)
 p('Show both floors and list-only labs; select a room and review a valid interval; demonstrate the distinction between Pending and Confirmed using authorized fictional accounts; show one documented failure and retest; then explain one design decision and the remaining limits. Do not simulate database success as a real transaction.')
+
+page('8. Writing support for Wesley — review before use')
+p('AI-assisted drafts based on existing project records. These are not independently authored student reflections, collected peer feedback or teacher approval. Wesley must check, revise and adopt only statements that match his own reasoning.', True)
+h('Personal reflection draft', 2)
+p('CampusBook shows why a booking interface needs a reliable definition of success. The map can make a room easier to find, but it cannot decide whether a request is saved or approved. The project separates Pending from Confirmed and uses database rules to prevent overlapping requests. Another limitation is the difference between requested room names and labels on the supplied plans. Keeping unresolved labs in the list is more defensible than guessing their locations. Automated checks provide useful evidence, but they do not replace real students using separate accounts or installing the app on a phone. My next steps are to verify the room inventory with a teacher, observe joey using the booking flow, and record actual outcomes before claiming the prototype is fully validated.')
+h('Trade-off draft', 2)
+p('I would prioritize trustworthy request status, conflict prevention, and room discovery before adding notifications or equipment filters. A notification may help a student notice an update, but it cannot make an incorrect booking record reliable. Equipment filters also need verified school information that the project does not yet have. A shared spreadsheet is a plausible alternative because it is simpler to maintain, but people would need to resolve simultaneous requests and protect access themselves. CampusBook adds database and role-management complexity to enforce these boundaries. The trade-off is worthwhile only if the hosted tests demonstrate that requests, conflicts, and teacher approvals behave consistently. I still need to collect that evidence.')
+h('Questions for joey — collect answers, do not invent them', 2)
+p('Ask joey to find a named room, select a future interval and explain the Review screen. Ask: What does Pending mean? What was confusing? Which feature would you remove or change? Record what actually happened, then distinguish observations from your interpretation. The participant name alone does not establish that a session occurred.')
+h('Teacher review request — draft, not sent', 2)
+p('Could you review CampusBook’s prototype scope and room inventory, confirm which spaces may be used for testing, and advise whether the supplied floor plans may be shared? Please also review the unresolved Lab 210/211 locations, the provisional 103A alias, and how pending requests should be managed. I will record your actual decision and any required changes.')
+p('Teacher approval in the assignment means real review of the project proposal and permitted scope. It is separate from approving an individual reservation through the app. Teacher name and decision remain unrecorded until provided.')
 
 doc.save(OUT/'CampusBook_Submission_Packet.docx')
 print(OUT/'CampusBook_Submission_Packet.docx')
