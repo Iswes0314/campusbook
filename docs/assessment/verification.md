@@ -77,8 +77,9 @@ Release `cc1527db7911e5f4b5ab48e68e8d939b954f774d` was deployed from GitHub `mai
   limited observability, not proof that every runtime or user journey is error-free.
 - Temporary local preview server stopped; no Desktop CampusBook folder recreated.
 
-No hosted signed-in booking or teacher approval has been claimed. The final
-documentation-only follow-up does not change the tested runtime code.
+The 2 December checks above did not include hosted signed-in booking or teacher
+approval. The separate 3 December user-provided screenshot supplement below
+adds evidence of these scenarios without changing the tested runtime code.
 
 ## Figma verification
 
@@ -88,8 +89,9 @@ are clearly labelled simulated prototype states, not Supabase transactions.
 
 ## Unresolved validation
 
-- Two separate student sessions racing on hosted Supabase, then teacher approval,
-  refresh and another-device consistency: **not run**.
+- Cross-account conflict rejection, saved approval and owner readback:
+  **supported by supplied screenshots on 2026-12-03**, see below. Exact concurrent
+  timing, explicit reload action and another-device consistency remain unverified.
 - Disconnection during real submission/approval and reconciliation: **not run**.
 - Phone home-screen and opened-app screenshots: **supplied by Wesley on
   2026-12-03**, see below. Installation sequence not independently observed.
@@ -113,3 +115,33 @@ authenticated transactions. No hosted writes were performed for this update.
 
 Wesley also clarified that joey is a fictional name. No real participant session
 or confirmation is claimed. Persona feedback in the packet is hypothetical.
+
+## User-provided hosted booking evidence — 2026-12-03
+
+Wesley supplied a matching Music Rm sequence for **2026-12-03, 22:30–23:30
+Taipei**, request prefix **3def6d8b**:
+
+1. [Pending receipt](../submission/evidence/pending-receipt.png): exact pending
+   success message and Music Rm details.
+2. [Conflict rejection](../submission/evidence/conflict-error.png): another
+   signed-in account receives the exact conflict error for the same room/date/time.
+3. [Before approval](../submission/evidence/admin-before-approval.png): teacher
+   dashboard shows two Pending requests; owner prefix **801ba2e7**.
+4. [Approval saved](../submission/evidence/admin-approval-saved.png): database
+   acknowledgement, one Pending and one Confirmed after Music Rm approval.
+5. [Owner readback](../submission/evidence/student-confirmed.png): the same Music
+   Rm request appears Confirmed with “Approval saved in database.” The separate
+   Multi-purpose Rm request **4a80cbb3** remains Pending.
+
+These screenshots support authenticated submission, cross-account conflict
+rejection, saved teacher approval and student-side readback for this scenario.
+They do **not** establish exact simultaneous click timing, an explicit page-reload
+action, another-device consistency, direct RLS attack attempts or network-loss
+reconciliation. No 2F Computer Lab / 14:00 test is claimed. The screenshots were
+provided by Wesley rather than independently captured by the report compiler.
+
+Separately, Wesley explicitly authorized creation of a test administrator. The
+account was created through the Supabase Auth form and added to the protected
+`campusbook_private.teachers` table, returning exactly the intended user ID.
+This is app-level teacher access, not access to the Supabase control plane.
+Passwords and privileged credentials are excluded from the repository and packet.

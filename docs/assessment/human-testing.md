@@ -12,11 +12,11 @@ Use roles/pseudonyms rather than student email addresses.
 
 | ID | Action | Expected outcome | Actual / evidence |
 | --- | --- | --- | --- |
-| H01 | Student A submits request | Database pending; exact pending receipt; survives refresh | Not run |
+| H01 | Student A submits request | Database pending; exact pending receipt; survives refresh | Supplied 2026-12-03 screenshot shows Music Rm Pending receipt, request 3def6d8b. Explicit refresh action not captured. See verification.md. |
 | H02 | Student B inspects A's reservation using their own session/API | No other student's row returned | Not run |
 | H03 | Student B tries direct status update / approval RPC for A | Denied or zero updated rows | Not run |
-| H04 | A and B submit same room/overlapping interval concurrently in separate browsers | Exactly one saved pending request; other sees exact conflict text | Not run |
-| H05 | Teacher approves winner; student reloads and signs in on second device | Same persisted confirmed record visible to owner | Not run |
+| H04 | A and B submit same room/overlapping interval concurrently in separate browsers | Exactly one saved pending request; other sees exact conflict text | Supplied 2026-12-03 Music Rm receipt and another signed-in account's same-interval conflict screenshot support rejection. Exact simultaneous timing not established. |
+| H05 | Teacher approves winner; student reloads and signs in on second device | Same persisted confirmed record visible to owner | Supplied admin before/saved approval and owner My bookings screenshots match request 3def6d8b. Saved approval and owner readback observed; reload action and second device unverified. |
 | H06 | Submit zero, reversed, past and overnight intervals through direct API | Invalid writes rejected; no added reservations | Not run |
 | H07 | Disconnect before submit; then lose response during submit | No invented receipt/confirmation; uncertain write reconciled via My bookings | Not run |
 | H08 | Teacher loses network while approving | No optimistic confirmed badge; reconnect and refresh determines stored result | Not run |

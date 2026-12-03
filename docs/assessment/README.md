@@ -13,7 +13,7 @@ are deliberately incomplete: do not submit invented interviews or approvals.
 | Proposal / flow / scope | [Scope and success criteria](scope-and-design.md) | Student revision, teacher approval, original planning evidence |
 | Decisions / judgment | [Three decision records](decisions.md) | Explain your own reasoning and evaluate the AI's changes |
 | UI, Figma, PWA | [Figma walkthrough](figma-review.md), [phone screenshots](../submission/evidence/phone-home-screen.png), [launch screenshot](../submission/evidence/phone-app-open.png) | Original planning history; installation sequence and offline behavior not independently observed |
-| Reliability / protection | [Verification report](verification.md), SQL and UI tests | Two students and a teacher on hosted Supabase |
+| Reliability / protection | [Verification report](verification.md), SQL/UI tests, supplied Pending/conflict/approval/owner-readback screenshots | Exact same-instant timing, direct access attacks, explicit reload and another-device check |
 | Testing / feedback / revision | [Test and feedback worksheet](human-testing.md) | Observed sessions, findings and retest |
 | Journal / responsible AI | [Process record](process-journal.md) | Your reflections, original artifacts and source permissions |
 
@@ -40,7 +40,7 @@ the repository, separate from the booking interface; it is not publicly served.
 
 ## Organized submission draft — 2026-12-03
 
-A ten-page [editable Word packet](../submission/CampusBook_Submission_Packet.docx)
+A thirteen-page [editable Word packet](../submission/CampusBook_Submission_Packet.docx)
 and matching [PDF](../submission/CampusBook_Submission_Packet.pdf) consolidate the
 project index, investigation, retrospective proposal, flow, decisions, recorded
 tests, reconstructed journal and student completion checklist. The flow also has
@@ -61,3 +61,9 @@ Wesley's supplied phone screenshots show the CampusBook home-screen icon and
 opened app. They are included with their limits in the packet and verification
 record. The supplied LMS text lists the deadline as 2026-12-03 11:59 p.m. and a
 maximum of 28 points. No grade prediction is made.
+
+Later on 2026-12-03, Wesley supplied Music Rm request **3def6d8b** screenshots
+covering Pending, another account's conflict, administrator approval and owner
+Confirmed readback. These are now included in the packet and linked in
+verification.md. Exact concurrent timing and the reload action are not inferred
+from still images. No classroom test was fabricated to replace missing evidence.
