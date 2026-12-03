@@ -12,7 +12,7 @@ are deliberately incomplete: do not submit invented interviews or approvals.
 | PAS investigation | [Inventory and sources](investigation.md) | Verify current labels, eligibility, equipment and permission to share plans |
 | Proposal / flow / scope | [Scope and success criteria](scope-and-design.md) | Student revision, teacher approval, original planning evidence |
 | Decisions / judgment | [Three decision records](decisions.md) | Explain your own reasoning and evaluate the AI's changes |
-| UI, Figma, PWA | [Figma file and walkthrough](figma-review.md), [design and installation protocol](scope-and-design.md) | Original planning history and real device installation |
+| UI, Figma, PWA | [Figma walkthrough](figma-review.md), [phone screenshots](../submission/evidence/phone-home-screen.png), [launch screenshot](../submission/evidence/phone-app-open.png) | Original planning history; installation sequence and offline behavior not independently observed |
 | Reliability / protection | [Verification report](verification.md), SQL and UI tests | Two students and a teacher on hosted Supabase |
 | Testing / feedback / revision | [Test and feedback worksheet](human-testing.md) | Observed sessions, findings and retest |
 | Journal / responsible AI | [Process record](process-journal.md) | Your reflections, original artifacts and source permissions |
@@ -40,7 +40,7 @@ the repository, separate from the booking interface; it is not publicly served.
 
 ## Organized submission draft — 2026-12-03
 
-A nine-page [editable Word packet](../submission/CampusBook_Submission_Packet.docx)
+A ten-page [editable Word packet](../submission/CampusBook_Submission_Packet.docx)
 and matching [PDF](../submission/CampusBook_Submission_Packet.pdf) consolidate the
 project index, investigation, retrospective proposal, flow, decisions, recorded
 tests, reconstructed journal and student completion checklist. The flow also has
@@ -49,10 +49,15 @@ remain explicit; this compilation does not establish missing approval or tests.
 The source generator is `tools/build_submission.py` (python-docx and Pillow);
 export the DOCX with Word or LibreOffice and inspect all pages after edits.
 
-Wesley and peer joey are named from the student's information. The final page
-contains clearly labelled AI-assisted reflection/trade-off drafts, a named joey
-feedback draft awaiting his confirmation, and simulated test examples, separate
-from observed evidence. The packet omits the
+Wesley clarified on 2026-12-03 that **joey is a fictional name**. Persona feedback
+is hypothetical, not a real peer session or something awaiting a real person's
+confirmation. The final page contains clearly labelled AI-assisted reflection
+drafts and persona/test examples, separate from observed evidence. The packet omits the
 teacher-approval form at the student's request; omission does not establish that
 an assignment requirement was fulfilled. No fictional example is a real peer
 session, teacher decision or executed test.
+
+Wesley's supplied phone screenshots show the CampusBook home-screen icon and
+opened app. They are included with their limits in the packet and verification
+record. The supplied LMS text lists the deadline as 2026-12-03 11:59 p.m. and a
+maximum of 28 points. No grade prediction is made.

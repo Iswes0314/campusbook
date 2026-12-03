@@ -100,20 +100,20 @@ def page(title):
 doc.add_heading('CampusBook', 0)
 p('Submission packet and evidence index', True)
 p('Pacific American School\nPrepared 3 December 2026 (Taipei)')
-p('Student: Wesley     Class: [Complete]     Due date: [Complete]')
+p('Student: Wesley\nDue: 3 December 2026, 11:59 p.m. (LMS listing)')
 p('PAS classroom prototype — bookings are for testing only.', True)
 h('Readiness and purpose')
-p('This is an organized submission draft, not a declaration that every assignment requirement is complete. It summarizes existing project records and preserves missing human evidence as explicit completion fields. Technical observations below were recorded on 2 December 2026; this compilation did not repeat those tests.')
+p('This submission draft summarizes recorded evidence and remaining validation. Technical checks were recorded on 2 December 2026. Phone screenshots were supplied by Wesley on 3 December; they are documented separately from independently observed tests. The supplied LMS page lists seven criteria worth four points each, totaling 28 points.')
 table(['Evidence status', 'What it means'], [
     ('Recorded', 'Deployed app, source, automated checks, later Figma review and release records exist.'),
     ('Needs further evidence', 'Current room verification, permission to publish plans, observed peer feedback, individual reasoning and reflections.'),
-    ('Needs real-device testing', 'Hosted signed-in booking, simultaneous users, teacher approval, network loss and phone installation.')
+    ('Mobile evidence supplied', 'Phone home-screen icon and opened app screenshots; hosted signed-in, cross-user and network-loss tests remain open.')
 ], [1.65,4.85])
 h('Open these links')
-link('Live CampusBook PWA', 'https://campusbook-dusky.vercel.app')
-link('Source code — private GitHub repository', BASE)
-link('Detailed research, decisions, journal and test evidence', BASE + '/tree/main/docs/assessment')
-link('Editable Figma design — later review, 2 December 2026', 'https://www.figma.com/design/N5wpkbmJvMA19esfgqlKCV')
+link('Live PWA: https://campusbook-dusky.vercel.app', 'https://campusbook-dusky.vercel.app')
+link('Source: ' + BASE, BASE)
+link('Evidence: ' + BASE + '/tree/main/docs/assessment', BASE + '/tree/main/docs/assessment')
+link('Figma: https://www.figma.com/design/N5wpkbmJvMA19esfgqlKCV', 'https://www.figma.com/design/N5wpkbmJvMA19esfgqlKCV')
 link('Figma walkthrough — simulated states', 'https://www.figma.com/proto/N5wpkbmJvMA19esfgqlKCV?node-id=2-2&starting-point-node-id=2%3A2&scaling=min-zoom')
 p('Private repository and Figma access must be checked with the teacher before submission. Share fictional test-account access privately; never place passwords, tokens, privileged keys or real student records in this report.')
 
@@ -133,8 +133,8 @@ h('Comparable booking patterns', 2)
 p('OpenTable help describes choosing reservation criteria and checking booking details. CampusBook uses early time selection and a review step, while keeping teacher approval separate from the request receipt. Agoda’s cited help page describes date-driven availability; it supports a pattern comparison, not a claim about every current Agoda screen or measured usability.')
 link('OpenTable reservation help', 'https://help.opentable.com/s/article/How-do-I-make-a-reservation-1505260085031?language=en_US')
 link('Agoda rate and availability help', 'https://www.agoda.com/en-us/info/how-can-i-check-rate-and-availability.html')
-h('School confirmation required', 2)
-p('[Complete with teacher] Current labels and eligible spaces; the 103A alias; Lab 210/211 locations; permission to share floor plans; operating rules; management of indefinitely pending requests. Record reviewer, date, outcome and evidence link.')
+h('Inventory evidence boundaries', 2)
+p('Current booking eligibility, the 103A alias, Lab 210/211 locations, plan-publication permission, operating rules and management of indefinitely pending requests remain unverified. Removing a completion form does not establish these facts.')
 link('Full inventory and confirmation worksheet', EVID + 'investigation.md')
 
 page('2. One-page proposal — retrospective draft')
@@ -153,7 +153,7 @@ p('Alternative: a shared spreadsheet with manual review. It reduces setup but re
 h('Proposed observable success criteria', 2)
 bullet('Proposed usability target: three volunteers find a named room and reach Pending within two minutes, then explain why it is not approval. Not measured; this is a proposed target, not a course rule.')
 bullet('Two student sessions request an overlap: one succeeds, one is rejected; teacher approval persists across refresh and another device. Hosted test not run.')
-bullet('Invalid intervals and unauthorized changes are rejected; an agreed real phone installs and launches the PWA. Automated boundary checks exist; phone test remains open.')
+bullet('Invalid intervals and unauthorized changes are rejected; a phone installs and launches the PWA. Automated boundary checks exist; Wesley supplied home-screen and app-open screenshots. The installation sequence was not independently observed.')
 p('Original proposal or planning history, if it exists: [Link].')
 link('Full scope and design record', EVID + 'scope-and-design.md')
 
@@ -222,7 +222,7 @@ p('The first mobile zoom increment initially changed the indicated scale without
 p('Code release: cc1527db7911e5f4b5ab48e68e8d939b954f774d. Later documentation snapshot: 941060a3b65f06d0061f6b428ed90489879847ad. No security guarantee follows from the recorded zero-advisory npm audit snapshot.')
 link('Successful code-release CI run and build checks', BASE + '/actions/runs/46809075831')
 link('Full verification observations, regressions and limits', EVID + 'verification.md')
-p('Not run: hosted two-user race, cross-account access attempts, real teacher approval and refresh, disconnection during writes, real phone installation, and observed student usability sessions. Record these before claiming end-to-end readiness.', True)
+p('Not run: hosted two-user race, cross-account access attempts, real teacher approval and refresh, disconnection during writes, and observed student usability sessions. Phone screenshots supplied on 3 December are documented on the evidence page; the installation sequence was not independently observed.', True)
 
 page('6. Process journal and responsible AI')
 p('This is a later reconstruction from conversation and project records. It must not be presented as an original, contemporaneous student journal. Preserve genuine earlier artifacts and timestamps if they exist.')
@@ -248,8 +248,8 @@ p('Use the recorded evidence and remaining tasks below to assess submission read
 table(['Action', 'Evidence to add'], [
     ('Original planning', 'Genuine initial proposal and pre-coding Figma artifacts if they exist. The new Figma file is later review evidence.'),
     ('Hosted account tests', 'Two fictional student accounts plus a trusted teacher role. Record race, own/other record access, approval persistence and another-device refresh. Share access privately.'),
-    ('Network and install tests', 'Observe connection loss during submission/approval; reconcile saved state. Install and launch on one agreed real phone; record device, browser, date and result.'),
-    ('Student feedback — joey', 'A named feedback draft appears in the appendix for joey to review and confirm. An observed session is not recorded.'),
+    ('Network and install evidence', 'Phone screenshots supplied by Wesley show a home-screen icon and opened app. Network-loss reconciliation and the installation sequence have not been independently observed.'),
+    ('Simulated feedback — joey', 'Wesley clarified that joey is a fictional name. The appendix uses this persona for a hypothetical response, not a real participant or session.'),
     ('Own reflection', 'Explain one evidence-led change, one AI limitation, a trade-off you own, what remains uncertain, and the next improvement.'),
     ('Final access check', 'Teacher can open live app, private source, Figma and evidence. Redact secrets and personal data. Keep known limitations visible.')
 ], [1.65,4.85])
@@ -261,20 +261,31 @@ link('Human test protocols — currently marked Not run', EVID + 'human-testing.
 h('Suggested three-minute walkthrough', 2)
 p('Show both floors and list-only labs; select a room and review a valid interval; demonstrate the distinction between Pending and Confirmed using authorized fictional accounts; show one documented failure and retest; then explain one design decision and the remaining limits. Do not simulate database success as a real transaction.')
 
-page('8. Writing support for Wesley — review before use')
-p('AI-assisted drafts for Wesley to revise. joey’s feedback awaits confirmation; simulated test outcomes are illustrative and have not been observed.', True)
+page('8. Mobile installation and launch evidence')
+p('Evidence supplied by Wesley on 3 December 2026. Left: an iPhone home screen includes the CampusBook icon. Right: CampusBook is open in a phone view with no browser address bar visible. These screenshots support user-provided installation and launch evidence; the installation steps and launch sequence were not independently observed.')
+pics = doc.add_table(rows=1, cols=2)
+pics.autofit = False
+for cell, filename, label in zip(pics.rows[0].cells, ['phone-home-screen.png', 'phone-app-open.png'], ['Figure 1. CampusBook home-screen icon', 'Figure 2. Opened CampusBook app']):
+    cell.width = Inches(3.25)
+    cell.paragraphs[0].add_run().add_picture(str(OUT/'evidence'/filename), width=Inches(2.45))
+    caption = cell.add_paragraph(label)
+    for run in caption.runs: run.font.size = Pt(10)
+p('Visible result: CampusBook icon present; app interface and exact prototype disclaimer displayed. Source: original screenshots provided by Wesley; capture time, device model and iOS version are not independently verified.')
+p('This evidence does not establish a saved booking, offline behavior, account permissions or a simultaneous-user test. The pictured app is signed out. Authenticated tests still require real sign-in and recorded outcomes.')
+
+page('9. Writing support for Wesley — review before use')
+p('AI-assisted drafts for Wesley to revise. joey is a fictional persona; his feedback and the test outcomes below are hypothetical.', True)
 h('Personal reflection draft', 2)
-p('CampusBook shows why a booking interface needs a reliable definition of success. The map can make a room easier to find, but it cannot decide whether a request is saved or approved. The project separates Pending from Confirmed and uses database rules to prevent overlapping requests. Another limitation is the difference between requested room names and labels on the supplied plans. Keeping unresolved labs in the list is more defensible than guessing their locations. Automated checks provide useful evidence, but they do not replace real students using separate accounts or installing the app on a phone. My next steps are to verify the room inventory with a teacher, observe joey using the booking flow, and record actual outcomes before claiming the prototype is fully validated.')
+p('CampusBook shows why a booking interface needs a reliable definition of success. The map can make a room easier to find, but it cannot decide whether a request is saved or approved. The project separates Pending from Confirmed and uses database rules to prevent overlapping requests. Another limitation is the difference between requested room names and labels on the supplied plans. Keeping unresolved labs in the list is more defensible than guessing their locations. Automated checks and the phone screenshots provide useful evidence, but they do not replace real users booking through separate accounts. My next steps are to verify the unresolved inventory details, observe a real participant using the booking flow, and record actual outcomes before claiming the prototype is fully validated.')
 h('Trade-off draft', 2)
 p('I would prioritize trustworthy request status, conflict prevention, and room discovery before adding notifications or equipment filters. A notification may help a student notice an update, but it cannot make an incorrect booking record reliable. Equipment filters also need verified school information that the project does not yet have. A shared spreadsheet is a plausible alternative because it is simpler to maintain, but people would need to resolve simultaneous requests and protect access themselves. CampusBook adds database and role-management complexity to enforce these boundaries. The trade-off is worthwhile only if the hosted tests demonstrate that requests, conflicts, and teacher approvals behave consistently. I still need to collect that evidence.')
-h('joey — feedback draft (awaiting confirmation)', 2)
-p('Draft for joey to review: “The floor tabs and map help me find a space, and Review helps me check the date and time. I suggest making the Pending explanation more noticeable and explaining why Lab 210 and Lab 211 are only selectable from the list. Otherwise, users might think those rooms are missing from the map.”')
-p('Proposed response: emphasize Pending and explain list-only rooms. joey’s confirmation and an observed retest have not been recorded.')
+h('joey — fictional persona feedback', 2)
+p('Hypothetical response for joey: “The floor tabs and map help me find a space, and Review helps me check the date and time. I suggest making the Pending explanation more noticeable and explaining why Lab 210 and Lab 211 are only selectable from the list. Otherwise, users might think those rooms are missing from the map.”')
 h('Simulated test outcomes — not executed', 2)
 table(['Scenario', 'Illustrative outcome only'], [
     ('Two users request the same slot', 'Example: one stored Pending request; the other receives a conflict. Hosted test still required.'),
     ('Connection lost during submit', 'Example: no success receipt; check My bookings after reconnecting to reconcile stored state. Not observed.'),
-    ('Phone installation', 'Example: installed app opens in standalone mode. Actual device installation has not been tested.')
+    ('Refresh after saved approval', 'Example: stored Confirmed status remains visible after refresh. Hosted authenticated persistence test still required.')
 ], [2.0,4.5])
 
 doc.save(OUT/'CampusBook_Submission_Packet.docx')

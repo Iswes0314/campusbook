@@ -91,7 +91,8 @@ are clearly labelled simulated prototype states, not Supabase transactions.
 - Two separate student sessions racing on hosted Supabase, then teacher approval,
   refresh and another-device consistency: **not run**.
 - Disconnection during real submission/approval and reconciliation: **not run**.
-- Real phone install and standalone launch on the agreed device: **not run**.
+- Phone home-screen and opened-app screenshots: **supplied by Wesley on
+  2026-12-03**, see below. Installation sequence not independently observed.
 - Student usability feedback, independent reasoning and teacher inventory review:
   **not collected**. See human-testing.md and investigation.md.
 - Figma planning predating implementation: **not evidenced**. A new design file
@@ -99,3 +100,16 @@ are clearly labelled simulated prototype states, not Supabase transactions.
 
 The schema's exclusion constraint is an important concurrency mechanism; passing
 serialized fixture tests is not a claim that a real simultaneous-browser test ran.
+
+## User-provided mobile evidence — 2026-12-03
+
+Wesley supplied a [home-screen screenshot](../submission/evidence/phone-home-screen.png)
+showing the CampusBook icon and an [opened-app screenshot](../submission/evidence/phone-app-open.png)
+showing CampusBook, its exact prototype disclaimer and signed-out navigation,
+with no browser address bar visible. This supports user-provided installation
+and launch evidence. It does not independently establish the installation steps,
+launch sequence, capture time, device model, iOS version, offline behavior or
+authenticated transactions. No hosted writes were performed for this update.
+
+Wesley also clarified that joey is a fictional name. No real participant session
+or confirmation is claimed. Persona feedback in the packet is hypothetical.

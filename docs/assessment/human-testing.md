@@ -21,7 +21,7 @@ Use roles/pseudonyms rather than student email addresses.
 | H07 | Disconnect before submit; then lose response during submit | No invented receipt/confirmation; uncertain write reconciled via My bookings | Not run |
 | H08 | Teacher loses network while approving | No optimistic confirmed badge; reconnect and refresh determines stored result | Not run |
 | H09 | Guest chooses a room/time, follows login and returns in same tab | Selection restored; availability and permission checked again | Not run |
-| H10 | Install over HTTPS on agreed phone, launch from home screen | Standalone app opens; controls readable; disclaimer visible | Not run |
+| H10 | Install over HTTPS on agreed phone, launch from home screen | Standalone app opens; controls readable; disclaimer visible | Wesley supplied home-screen icon and opened-app screenshots on 2026-12-03; see verification.md. Installation/launch sequence not independently observed; no offline test claimed. |
 | H11 | Installed app offline; open My bookings and attempt request | No stale status presented as current; no write queue | Not run |
 | H12 | Keyboard only; 390px mobile; 200% text zoom | Floors, room list, wizard and errors usable; no document overflow | Not run |
 
