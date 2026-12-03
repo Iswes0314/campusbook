@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1010" viewBox="0 0 1700 1010"><rect width="1700" height="1010" fill="white"/>
+<rect x="40" y="30" width="1620" height="105" rx="16" fill="#f4f4f4" stroke="#444" stroke-width="3"/><text x="850" y="96.5" text-anchor="middle" font-family="Times New Roman,serif" font-size="40">Discover: choose 1F / 2F, map or room list</text>
+<path d="M850 135v55m-13-15 13 15 13-15" fill="none" stroke="#444" stroke-width="4"/>
+<rect x="40" y="195" width="1620" height="105" rx="16" fill="#f4f4f4" stroke="#444" stroke-width="3"/><text x="850" y="261.5" text-anchor="middle" font-family="Times New Roman,serif" font-size="40">Select: room + future Taipei start and end time</text>
+<path d="M850 300v55m-13-15 13 15 13-15" fill="none" stroke="#444" stroke-width="4"/>
+<rect x="40" y="360" width="1620" height="105" rx="16" fill="#f4f4f4" stroke="#444" stroke-width="3"/><text x="850" y="426.5" text-anchor="middle" font-family="Times New Roman,serif" font-size="40">Review: verify details; Back preserves selection</text>
+<path d="M850 465v55m-13-15 13 15 13-15" fill="none" stroke="#444" stroke-width="4"/>
+<rect x="40" y="525" width="1620" height="105" rx="16" fill="#f4f4f4" stroke="#444" stroke-width="3"/><text x="850" y="591.5" text-anchor="middle" font-family="Times New Roman,serif" font-size="40">Sign in if needed, revalidate, submit to Supabase</text>
+<path d="M850 630v55m-13-15 13 15 13-15" fill="none" stroke="#444" stroke-width="4"/>
+<rect x="40" y="690" width="1620" height="105" rx="16" fill="#f4f4f4" stroke="#444" stroke-width="3"/><text x="850" y="756.5" text-anchor="middle" font-family="Times New Roman,serif" font-size="40">Stored Pending receipt → My bookings</text>
+<path d="M850 795v55m-13-15 13 15 13-15" fill="none" stroke="#444" stroke-width="4"/>
+<rect x="40" y="855" width="1620" height="105" rx="16" fill="#f4f4f4" stroke="#444" stroke-width="3"/><text x="850" y="921.5" text-anchor="middle" font-family="Times New Roman,serif" font-size="40">Teacher saves approval → stored Confirmed status</text>
+</svg>

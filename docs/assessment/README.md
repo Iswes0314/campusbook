@@ -37,3 +37,14 @@ a later reconstruction, with genuine student/peer fields left for completion.
 
 The private GitHub repository is the source of truth. Keep this assessment pack in
 the repository, separate from the booking interface; it is not publicly served.
+
+## Organized submission draft — 2026-12-03
+
+An eight-page [editable Word packet](../submission/CampusBook_Submission_Packet.docx)
+and matching [PDF](../submission/CampusBook_Submission_Packet.pdf) consolidate the
+project index, investigation, retrospective proposal, flow, decisions, recorded
+tests, reconstructed journal and student completion checklist. The flow also has
+an [editable SVG source](../submission/booking-flow.svg). Human completion fields
+remain explicit; this compilation does not establish missing approval or tests.
+The source generator is `tools/build_submission.py` (python-docx and Pillow);
+export the DOCX with Word or LibreOffice and inspect all pages after edits.
