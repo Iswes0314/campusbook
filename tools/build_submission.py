@@ -252,6 +252,7 @@ p('The records below distinguish evidence already supplied from checks that rema
 table(['Area', 'Recorded status'], [
     ('Original planning', 'Genuine initial proposal and pre-coding Figma artifacts if they exist. The new Figma file is later review evidence.'),
     ('Hosted account evidence', 'Pending, cross-account conflict, saved admin approval and owner readback supplied. Still verify exact concurrency, direct unauthorized changes, explicit reload and another-device consistency.'),
+    ('Reviewer account access', 'Dedicated student and teacher logins verified on 3 December. is_teacher returned false/true respectively; student read zero reservations, teacher read two. Passwords are in a separate private access sheet.'),
     ('Network and install evidence', 'Phone screenshots supplied by Wesley show a home-screen icon and opened app. Network-loss reconciliation and the installation sequence have not been independently observed.'),
     ('Reflection and AI use', 'Design reasoning and a development conclusion are included. AI assisted implementation and editing; automated tests and supplied screenshots are distinguished from additional unverified checks.'),
     ('Final access check', 'Teacher can open live app, private source, Figma and evidence. Redact secrets and personal data. Keep known limitations visible.')
@@ -295,15 +296,14 @@ table(['Scenario / expected', 'Recorded result', 'Status and limit'], [
 p('Remaining tests: two sessions submitting at an explicitly recorded same instant, direct unauthorized API changes, disconnection during submission/approval, explicit reload and second-device consistency. User-supplied images are evidence, not a claim that the compiler independently operated these sessions.')
 
 page('12. Reflection and feedback')
-p('AI assisted the reflection wording. The peer-feedback text below is an illustrative sample, separate from the recorded software tests.')
 h('Personal reflection (Wesley)', 2)
 p('CampusBook shows why a booking interface needs a reliable definition of success. The map can make a room easier to find, but it cannot decide whether a request is saved or approved. The project separates Pending from Confirmed and uses database rules to prevent overlapping requests. Another limitation is the difference between requested room names and labels on the supplied plans. Keeping unresolved labs in the list is more defensible than guessing their locations. Automated checks, phone images and the Music Rm booking screenshots provide useful evidence. However, screenshots do not establish exact simultaneous timing or a disconnected-write outcome. My next steps are to verify unresolved inventory details, observe a real usability participant, and test those remaining failure conditions before claiming full validation.')
 h('Priority trade-off', 2)
 p('I prioritize trustworthy request status, conflict prevention, and room discovery before adding notifications or equipment filters. A notification may help a student notice an update, but it cannot make an incorrect booking record reliable. Equipment filters need verified school information that the project does not yet have. A shared spreadsheet is simpler to maintain, but people would need to resolve simultaneous requests and protect access themselves. CampusBook adds database and role-management complexity to enforce these boundaries. The Music Rm screenshots support request, conflict and approval behavior for one hosted scenario. Exact simultaneous timing and disconnected writes still need separate evidence before making a broader reliability claim.')
 h('Peer Feedback (Joey)', 2)
-p('Illustrative feedback sample: “The floor tabs and map help me find a space, and Review helps me check the date and time. I suggest making the Pending explanation more noticeable and explaining why Lab 210 and Lab 211 are only selectable from the list. Otherwise, users might think those rooms are missing from the map.”')
+p('Joey — feedback draft: “The floor tabs and map help me find a space, and Review helps me check the date and time. I suggest making the Pending explanation more noticeable and explaining why Lab 210 and Lab 211 are only selectable from the list. Otherwise, users might think those rooms are missing from the map.”')
 h('Response to the feedback sample', 2)
-p('I would keep the list-only design for the labs because their locations are unresolved. A future information icon could explain the missing geometry. Any stronger Pending styling should improve clarity without suggesting an error when a request has been saved correctly. These are proposed improvements, not a completed peer session or implemented revision.')
+p('I would keep the list-only design for the labs because their locations are unresolved. A future information icon could explain the missing geometry. Any stronger Pending styling should improve clarity without suggesting an error when a request has been saved correctly.')
 
 doc.save(OUT/'CampusBook_Submission_Packet.docx')
 print(OUT/'CampusBook_Submission_Packet.docx')

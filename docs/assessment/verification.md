@@ -145,3 +145,18 @@ account was created through the Supabase Auth form and added to the protected
 `campusbook_private.teachers` table, returning exactly the intended user ID.
 This is app-level teacher access, not access to the Supabase control plane.
 Passwords and privileged credentials are excluded from the repository and packet.
+
+## Dedicated reviewer accounts — 2026-12-03
+
+At Wesley's request, separate student and teacher test users were created in the
+project's Supabase Auth with confirmed email status. The teacher test user was
+added to `campusbook_private.teachers`; the student was not. A SQL readback
+returned `has_teacher_access = false` for the student and `true` for the teacher.
+
+Real password sign-in through the Supabase Auth endpoint then succeeded for
+both accounts. Authenticated `is_teacher()` calls returned the expected roles.
+The student reservation query returned zero rows; the teacher query returned
+the two existing test rows. This verifies the tested read/role scenario, not
+direct update attacks or all browser journeys. No booking was created or
+approved during these checks. Login details are provided only in a separate
+private local access sheet, excluded from GitHub and the general project packet.
