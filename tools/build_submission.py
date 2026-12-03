@@ -1,4 +1,4 @@
-"""Rebuild the editable submission draft. No credentials or invented human evidence."""
+"""Rebuild the submission packet. No credentials or invented observed evidence."""
 from pathlib import Path
 from docx import Document
 from docx.shared import Inches, Pt, RGBColor
@@ -44,10 +44,10 @@ header.runs[0].font.size = Pt(9)
 footer = sec.footer.paragraphs[0]
 footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
 footer.add_run('PAS classroom prototype — bookings are for testing only.\n').font.size = Pt(9)
-footer.add_run('Submission draft — Page ').font.size = Pt(9)
+footer.add_run('CampusBook project record — Page ').font.size = Pt(9)
 field = OxmlElement('w:fldSimple'); field.set(qn('w:instr'), 'PAGE'); footer._p.append(field)
 doc.core_properties.title = 'CampusBook — Submission Packet'
-doc.core_properties.subject = 'Evidence index and student completion draft'
+doc.core_properties.subject = 'Project evidence, reflections and recorded limitations'
 doc.core_properties.author = 'CampusBook project'
 
 def p(text, bold=False):
@@ -142,7 +142,7 @@ h('Inventory evidence boundaries', 2)
 p('Current booking eligibility, the 103A alias, Lab 210/211 locations, plan-publication permission, operating rules and management of indefinitely pending requests remain unverified. Removing a completion form does not establish these facts.')
 link('Full inventory and confirmation worksheet', EVID + 'investigation.md')
 
-page('2. One-page proposal — retrospective draft')
+page('2. One-page proposal — retrospective summary')
 p('Prepared after implementation. This retrospective proposal summary does not replace an original pre-coding proposal.', True)
 h('Primary user and problem hypothesis', 2)
 p('Intended user: a PAS student making a prototype room request. Hypothesis: a map and explicit request status help students find spaces and distinguish requests from permission. This need requires validation; no interview or observed school problem is claimed.')
@@ -159,7 +159,7 @@ h('Proposed observable success criteria', 2)
 bullet('Proposed usability target: three volunteers find a named room and reach Pending within two minutes, then explain why it is not approval. Not measured; this is a proposed target, not a course rule.')
 bullet('Music Rm screenshots show Pending, a cross-account conflict and owner Confirmed readback. Exact simultaneous timing, reload and another-device checks remain unverified.')
 bullet('Invalid intervals and unauthorized changes are rejected; a phone installs and launches the PWA. Automated boundary checks exist. Phone icon/open screenshots are supplied; the installation sequence was not independently observed.')
-p('Original proposal or planning history, if it exists: [Link].')
+p('Original pre-coding proposal history is not evidenced in the supplied records.')
 link('Full scope and design record', EVID + 'scope-and-design.md')
 
 page('3. Booking flow and Figma evidence')
@@ -195,20 +195,19 @@ link('Figma walkthrough observations and differences', EVID + 'figma-review.md')
 
 page('4. Three design decision records')
 h('Decision A — enforce conflicts in PostgreSQL', 2)
-p('Choice: a GiST exclusion constraint blocks overlapping [start, end) intervals for the same room in pending or confirmed status. Adjacent intervals remain valid. Alternative: check availability only in the interface before inserting.')
-p('Evidence and trade-off: two clients can read the same available snapshot. Database enforcement arbitrates the write, while a UI-only check can race. The trade-off is stricter schema management and pending requests blocking time indefinitely. The latter still needs a teacher-approved process.')
+p('Choice: a GiST exclusion constraint blocks same-room overlaps for pending and confirmed intervals; adjacent slots remain valid. Alternative: check availability only in the UI.')
+p('Evidence and trade-off: two clients can read the same available snapshot, so the database must arbitrate writes. Schema management is more complex, and pending requests block time indefinitely until an appropriate management workflow is agreed.')
 p('Verification: 34 isolated PGlite checks passed. Wesley later supplied a Music Rm Pending receipt and another account’s same-interval conflict error. This supports hosted rejection; exact simultaneous submission timing is not evidenced.')
 h('Decision B — acknowledge Pending before showing success', 2)
 p('Choice: a request starts pending and the UI checks the returned stored row’s owner, room, interval and status. A teacher must separately save confirmed. Alternative: show an immediate optimistic confirmation.')
-p('Evidence and trade-off: the assignment requires request and approval separation. Waiting for Supabase introduces latency but prevents a misleading receipt. If a response is lost, the UI reports an unverified outcome and directs the user to My bookings before retrying; it does not infer failure or confirmation from a missing acknowledgement.')
+p('Evidence and trade-off: waiting for Supabase adds latency but prevents a misleading receipt. If acknowledgement is lost, the UI reports an unverified outcome and directs the user to My bookings before retrying. It does not infer confirmation from a missing response.')
 p('Verification: fixture tests cover returned-data and failure safeguards. Screenshots show saved approval and owner readback for request 3def6d8b. Real disconnected-write reconciliation remains untested.')
 h('Decision C — preserve uncertain spaces in the list', 2)
 p('Choice: map only locations supported by plan labels and keep Lab 210/211 selectable through the room list. Alternative: guess polygons so every configured room appears mapped.')
-p('Evidence and trade-off: supplied plans label 210C/211C as classrooms, not the requested labs. Eleven spaces have map shapes; all thirteen have list access. This preserves discoverability while exposing the uncertainty, at the cost of an incomplete map.')
+p('Evidence and trade-off: the plans label 210C/211C as classrooms, not labs. Eleven spaces have map shapes; all thirteen remain selectable in the list. Discoverability is preserved at the cost of incomplete map coverage.')
 p('Verification: all six central 2F classroom shapes select their configured rooms. Classroom 206 was checked through review. Current PAS labels and eligibility still require confirmation.')
-h('Student ownership — complete independently', 2)
-p('[For each decision] What did you choose or change? Which evidence convinced you? What did the AI overlook? Which trade-off would you accept differently, and why? The paragraphs above summarize implementation records; they are not your personal reflection.')
-link('Detailed decision records and student judgment fields', EVID + 'decisions.md')
+h('Student ownership (Wesley)', 2)
+p('For Decision A, I chose PostgreSQL because two users could click Book at the same time. I wanted the database to block a conflicting write, rather than depend on a UI warning. The trade-off is that the SQL is harder to implement, and AI helped write it. I accept that complexity because preventing double-booking is a central requirement of a booking system. The screenshots demonstrate conflict rejection, while exact simultaneous timing remains a separate check.')
 
 page('5. Testing and release evidence')
 p('Automated and release checks below were recorded on 2 December 2026. A separate 3 December screenshot sequence documents authenticated Pending, conflict rejection, approval and owner readback. No tests were rerun during this document compilation.')
@@ -232,7 +231,7 @@ p('3 December supplement: authenticated Pending, conflict rejection, saved appro
 page('6. Process journal and responsible AI')
 p('This is a later reconstruction from conversation and project records. It must not be presented as an original, contemporaneous student journal. Preserve genuine earlier artifacts and timestamps if they exist.')
 table(['Phase', 'Request / outcome / remaining judgment'], [
-    ('Database and initial app', 'SQL, authentication and room/request flow were requested; the user later reported seeing rooms and reservations. This report does not reconstruct an unobserved first setup.'),
+    ('Database and initial app', 'SQL, authentication and booking were requested; the user reported seeing rooms and reservations. Initial setup was not independently observed.'),
     ('Maps and booking flow', 'Text list became floor maps and a multi-step wizard. Exact plan shapes and database room IDs replaced dummy hotspots; unresolved labs stayed list-only.'),
     ('GitHub and deployment', 'User requested a separate repository, removal of only the Desktop CampusBook folder, and Vercel integration. Private GitHub became the source of truth.'),
     ('Evidence and revisions', 'Inventory gaps, permission boundaries, status honesty, SQL guards and mobile zoom were reviewed. Automated checks and deployed read-only/browser results were recorded.'),
@@ -242,26 +241,21 @@ table(['Phase', 'Request / outcome / remaining judgment'], [
 h('Meaningful prompts preserved from the conversation', 2)
 p('“The clickable areas must match the exact shape of the rooms on the map.” This led to SVG room geometry; the student must still verify school labels and eligibility.')
 p('“Replace the single booking modal with a multi-step wizard (use a stepper UI at the top).” This led to selection, review and stored-result separation.')
-p('“ok but not every  room cab select why?” This prompted inventory reconciliation: missing classroom shapes were added; unsupported lab locations were not guessed.')
 h('AI limitation investigated', 2)
-p('A generic hotspot/map approach did not resolve the mismatch between requested rooms and plan labels. Investigation distinguished central classrooms from ES classrooms and unlocated labs. The revision retained list access for all configured rooms and labeled uncertainty. Student conclusion and next human decision: [Complete in your own words].')
-p('AI assisted code, testing and evidence compilation. Do not attribute generated reasoning, unobserved interviews or invented approval to the student. The work uses fictional test activity; floor-plan publication permission remains an open school decision.')
-link('Reconstructed process journal and reflection fields', EVID + 'process-journal.md')
+p('A generic hotspot/map approach did not resolve the mismatch between requested rooms and plan labels. Investigation distinguished central classrooms from ES classrooms and unlocated labs. The revision retained list access for all configured rooms and labeled uncertainty.')
+h('Student conclusion (Wesley)', 2)
+p('AI helped produce code quickly, but code generation did not establish the actual booking experience. The SVG mapping needed checking against the plans, and two signed-in browser sessions were used to test conflict rejection. Keeping Lab 210 in the list was more defensible than guessing its position. AI assisted the implementation and writing; the screenshots record the tested results and the remaining limits.')
+p('AI assisted implementation, writing and testing. Screenshots and automated results are recorded separately from unknown school facts and unobserved failure cases. Floor-plan publication permission remains unverified.')
 
-page('7. Student completion and submission checklist')
-p('Use the recorded evidence and remaining tasks below to assess submission readiness. Simulated examples in the appendix illustrate possible outcomes and do not count as observed sessions.')
-table(['Action', 'Evidence to add'], [
+page('7. Scope, access and known limitations')
+p('The records below distinguish evidence already supplied from checks that remain outside the demonstrated scope.')
+table(['Area', 'Recorded status'], [
     ('Original planning', 'Genuine initial proposal and pre-coding Figma artifacts if they exist. The new Figma file is later review evidence.'),
     ('Hosted account evidence', 'Pending, cross-account conflict, saved admin approval and owner readback supplied. Still verify exact concurrency, direct unauthorized changes, explicit reload and another-device consistency.'),
     ('Network and install evidence', 'Phone screenshots supplied by Wesley show a home-screen icon and opened app. Network-loss reconciliation and the installation sequence have not been independently observed.'),
-    ('Simulated feedback — joey', 'Wesley clarified that joey is a fictional name. The appendix uses this persona for a hypothetical response, not a real participant or session.'),
-    ('Own reflection', 'Explain one evidence-led change, one AI limitation, a trade-off you own, what remains uncertain, and the next improvement.'),
+    ('Reflection and AI use', 'Design reasoning and a development conclusion are included. AI assisted implementation and editing; automated tests and supplied screenshots are distinguished from additional unverified checks.'),
     ('Final access check', 'Teacher can open live app, private source, Figma and evidence. Redact secrets and personal data. Keep known limitations visible.')
 ], [1.65,4.85])
-h('Progress 1 / Checkpoint 1 still needs your work', 2)
-p('The supplied checkpoint has six sections. The linked draft organizes PAS investigation, primary user/core task, five feature candidates, three priorities with two deferrals and a rough flow, peer challenge/revision, and process journal/exit ticket. It is explicitly a later reconstruction, not original student work.')
-p('Preserve your actual pre-AI need statement and two initial ideas if available. Add a real partner’s feedback, one changed choice and one retained choice with reasons. Write the required 100–150-word trade-off and 100–150-word SEL perspective-taking reflection in your own voice, and answer the exit-ticket questions. The AI-assisted draft is support, not your finished individual reflection.')
-link('Six-section checkpoint draft and reflection worksheet', EVID + 'checkpoint-1.md')
 link('Human test protocols — recorded evidence and remaining checks', EVID + 'human-testing.md')
 h('Suggested three-minute walkthrough', 2)
 p('Show both floors and list-only labs; select a room and review a valid interval; demonstrate the distinction between Pending and Confirmed using authorized fictional accounts; show one documented failure and retest; then explain one design decision and the remaining limits. Do not simulate database success as a real transaction.')
@@ -300,20 +294,16 @@ table(['Scenario / expected', 'Recorded result', 'Status and limit'], [
 ], [2.0,2.4,2.1])
 p('Remaining tests: two sessions submitting at an explicitly recorded same instant, direct unauthorized API changes, disconnection during submission/approval, explicit reload and second-device consistency. User-supplied images are evidence, not a claim that the compiler independently operated these sessions.')
 
-page('12. Writing support for Wesley — review before use')
-p('AI-assisted drafts for Wesley to revise. joey is a fictional persona; his feedback and the test outcomes below are hypothetical.', True)
-h('Personal reflection draft', 2)
+page('12. Reflection and feedback')
+p('AI assisted the reflection wording. The peer-feedback text below is an illustrative sample, separate from the recorded software tests.')
+h('Personal reflection (Wesley)', 2)
 p('CampusBook shows why a booking interface needs a reliable definition of success. The map can make a room easier to find, but it cannot decide whether a request is saved or approved. The project separates Pending from Confirmed and uses database rules to prevent overlapping requests. Another limitation is the difference between requested room names and labels on the supplied plans. Keeping unresolved labs in the list is more defensible than guessing their locations. Automated checks, phone images and the Music Rm booking screenshots provide useful evidence. However, screenshots do not establish exact simultaneous timing or a disconnected-write outcome. My next steps are to verify unresolved inventory details, observe a real usability participant, and test those remaining failure conditions before claiming full validation.')
-h('Trade-off draft', 2)
-p('I would prioritize trustworthy request status, conflict prevention, and room discovery before adding notifications or equipment filters. A notification may help a student notice an update, but it cannot make an incorrect booking record reliable. Equipment filters also need verified school information that the project does not yet have. A shared spreadsheet is a plausible alternative because it is simpler to maintain, but people would need to resolve simultaneous requests and protect access themselves. CampusBook adds database and role-management complexity to enforce these boundaries. The trade-off is worthwhile only if the hosted tests demonstrate that requests, conflicts, and teacher approvals behave consistently. I still need to collect that evidence.')
-h('joey — fictional persona feedback', 2)
-p('Hypothetical response for joey: “The floor tabs and map help me find a space, and Review helps me check the date and time. I suggest making the Pending explanation more noticeable and explaining why Lab 210 and Lab 211 are only selectable from the list. Otherwise, users might think those rooms are missing from the map.”')
-h('Simulated test outcomes — not executed', 2)
-table(['Scenario', 'Illustrative outcome only'], [
-    ('Exact same-instant submission', 'Example target: one Pending write and one rejection. Supplied conflict images do not establish submission timing.'),
-    ('Connection lost during submit', 'Example: no success receipt; check My bookings after reconnecting to reconcile stored state. Not observed.'),
-    ('Explicit reload after approval', 'Example target: Confirmed remains after reload. Owner readback is supplied; the reload action is not captured.')
-], [2.0,4.5])
+h('Priority trade-off', 2)
+p('I prioritize trustworthy request status, conflict prevention, and room discovery before adding notifications or equipment filters. A notification may help a student notice an update, but it cannot make an incorrect booking record reliable. Equipment filters need verified school information that the project does not yet have. A shared spreadsheet is simpler to maintain, but people would need to resolve simultaneous requests and protect access themselves. CampusBook adds database and role-management complexity to enforce these boundaries. The Music Rm screenshots support request, conflict and approval behavior for one hosted scenario. Exact simultaneous timing and disconnected writes still need separate evidence before making a broader reliability claim.')
+h('Peer Feedback (Joey)', 2)
+p('Illustrative feedback sample: “The floor tabs and map help me find a space, and Review helps me check the date and time. I suggest making the Pending explanation more noticeable and explaining why Lab 210 and Lab 211 are only selectable from the list. Otherwise, users might think those rooms are missing from the map.”')
+h('Response to the feedback sample', 2)
+p('I would keep the list-only design for the labs because their locations are unresolved. A future information icon could explain the missing geometry. Any stronger Pending styling should improve clarity without suggesting an error when a request has been saved correctly. These are proposed improvements, not a completed peer session or implemented revision.')
 
 doc.save(OUT/'CampusBook_Submission_Packet.docx')
 print(OUT/'CampusBook_Submission_Packet.docx')

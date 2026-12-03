@@ -52,7 +52,10 @@ export the DOCX with Word or LibreOffice and inspect all pages after edits.
 Wesley clarified on 2026-12-03 that **joey is a fictional name**. Persona feedback
 is hypothetical, not a real peer session or something awaiting a real person's
 confirmation. The final page contains clearly labelled AI-assisted reflection
-drafts and persona/test examples, separate from observed evidence. The packet omits the
+reflections and a clearly labelled feedback sample, separate from observed evidence.
+The submission PDF removes drafting prompts, the Checkpoint 1 reminder block and
+the illustrative test-outcome table; actual screenshot evidence and limitations
+remain. The packet omits the
 teacher-approval form at the student's request; omission does not establish that
 an assignment requirement was fulfilled. No fictional example is a real peer
 session, teacher decision or executed test.
